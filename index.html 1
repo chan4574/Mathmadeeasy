@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factors, GCF, LCM &amp; LCD | Math for Grade School</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Young+Serif&display=swap">
+<style>
+:root{--bg:#EAE5D6;--grid:rgba(110,100,80,.17);--ink:#2B2622;--card:rgba(255,252,242,.85);--brown:#7A5F3E;--rust:#A5532B;--tan:#CDB48A;--sage:#DCE0CC;--ok:#2F7D4F;--bad:#B3402A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#22201B;--grid:rgba(230,220,190,.08);--ink:#F1EBDD;--card:rgba(255,255,255,.07);--brown:#D8B98A;--rust:#F0A06A;--tan:#6B5A3C;--sage:#2A2F25;--ok:#7BD3A0;--bad:#F08A76;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#22201B;--grid:rgba(230,220,190,.08);--ink:#F1EBDD;--card:rgba(255,255,255,.07);--brown:#D8B98A;--rust:#F0A06A;--tan:#6B5A3C;--sage:#2A2F25;--ok:#7BD3A0;--bad:#F08A76;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 2px,transparent 2px),linear-gradient(90deg,var(--grid) 2px,transparent 2px);background-size:40px 40px;color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:1.15rem;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.serif{font-family:'Young Serif',Georgia,serif;font-weight:400;text-transform:uppercase;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,7vw,4.4rem);text-align:center}
+h2{font-size:clamp(1.8rem,5vw,3rem)}
+h3{font-size:1.3rem;color:var(--brown)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:3px solid var(--ink);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.brand{font-family:'Young Serif',Georgia,serif;font-size:1.1rem}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;font-size:1rem}
+nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:28px 16px 48px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:20px 24px;margin:0 0 20px}
+.card.solve{border-style:dashed;border-color:var(--brown)}
+.hero{text-align:center;padding:12px 0 8px}
+.pill{display:inline-block;border:4px solid var(--ink);border-radius:999px;padding:8px 28px;font-weight:700;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:0 0 20px}
+.grid .card{margin:0}
+a.btn,button{font:inherit;font-weight:700;background:var(--rust);color:#fff;border:0;border-radius:10px;padding:10px 20px;text-decoration:none;cursor:pointer;display:inline-block}
+a.btn.alt{background:transparent;color:var(--ink);border:3px solid var(--ink)}
+.tag{display:inline-block;font-size:.85rem;border:2px solid var(--brown);color:var(--brown);border-radius:999px;padding:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{min-width:48px;text-align:center;border:3px solid var(--ink);border-radius:10px;padding:4px 12px;font-weight:700;background:var(--card)}
+.chip.share{background:var(--rust);color:#fff;border-color:var(--rust)}
+.res{font-family:'Young Serif',Georgia,serif;font-size:2.4rem;color:var(--rust)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.dots{display:grid;gap:6px;margin:8px 0}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--rust)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 18px}
+.try p{margin:0;flex:1 1 100%;font-weight:700}
+.try input{font:inherit;flex:1 1 180px;min-width:0;padding:10px 12px;border:0;border-bottom:4px solid var(--ink);background:transparent;color:var(--ink)}
+.fb{flex:1 1 100%;min-height:1.5em;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.steps{padding-left:1.4em}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opts button{background:var(--card);color:var(--ink);border:3px solid var(--ink);text-align:left}
+.opts button.right{border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--ok)}
+.opts button.wrong{border-color:var(--bad);box-shadow:inset 0 0 0 3px var(--bad)}
+.credits ul{padding-left:1.2em;margin:0}
+.pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:28px}
+footer{text-align:center;padding:16px;border-top:3px solid var(--ink);font-size:1rem}
+</style>
+</head>
+<body>
+<header>
+<span class="brand">Math Made Easy</span>
+<nav aria-label="Main menu"><a href="#home">Home</a><a href="#factors">Factors</a><a href="#gcf">GCF</a><a href="#lcm">LCM</a><a href="#lcd">LCD</a><a href="#quiz">Quiz</a><a href="#credits">Credits</a></nav>
+</header>
+<main>
+
+<section id="home" class="view">
+<div class="hero">
+<h1>Factors, GCF, LCM &amp; LCD</h1>
+<p class="pill">Math for Grade School · learn it the easy way!</p>
+</div>
+<div class="card">
+<h3>Which slice is bigger?</h3>
+<p>Imagine one pizza cut into 4 slices and another cut into 6 slices. It is hard to compare them when the slices are different sizes! Four math tools help us make the slices the same size.</p>
+</div>
+<div class="grid">
+<div class="card"><h3>Factors</h3><p>Numbers that multiply to make another number.</p><a class="btn" href="#factors">Learn factors</a></div>
+<div class="card"><h3>GCF</h3><p>The biggest factor two numbers share.</p><a class="btn" href="#gcf">Learn GCF</a></div>
+<div class="card"><h3>LCM</h3><p>The first multiple two numbers share.</p><a class="btn" href="#lcm">Learn LCM</a></div>
+<div class="card"><h3>LCD</h3><p>The LCM of the bottom numbers of fractions.</p><a class="btn" href="#lcd">Learn LCD</a></div>
+</div>
+<p style="text-align:center"><a class="btn" href="#factors">Start learning →</a> <span class="tag">Video link coming soon</span></p>
+</section>
+
+<section id="factors" class="view">
+<h2>What are factors?</h2>
+<div class="card">
+<p>Factors are numbers that multiply to make another number. Let’s find the factors of <b>12</b>. Which pairs of numbers multiply to make 12?</p>
+<div class="pairs">
+<div><b>1 × 12 = 12</b><div class="dots" data-r="1" data-c="12"></div></div>
+<div><b>2 × 6 = 12</b><div class="dots" data-r="2" data-c="6"></div></div>
+<div><b>3 × 4 = 12</b><div class="dots" data-r="3" data-c="4"></div></div>
+</div>
+<p>So the factors of 12 are:</p>
+<div class="chips"><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip">6</span><span class="chip">12</span></div>
+<p><b>Remember:</b> 1 and the number itself are always factors.</p>
+</div>
+<div class="card solve">
+<h3>Your turn!</h3>
+<div class="try" data-answer="1,2,4,8" data-hint="Which pairs multiply to make 8? Try 1 × 8 and 2 × 4."><p>Type the factors of 8, like this: 1, 2, …</p><input inputmode="numeric" aria-label="Factors of 8" placeholder="Your answer"><button type="button">Check</button><p class="fb" role="status"></p></div>
+<div class="try" data-answer="1,2,5,10" data-hint="Try 1 × 10 and 2 × 5."><p>Type the factors of 10.</p><input inputmode="numeric" aria-label="Factors of 10" placeholder="Your answer"><button type="button">Check</button><p class="fb" role="status"></p></div>
+</div>
+<div class="pager"><a class="btn alt" href="#home">← Home</a><a class="btn" href="#gcf">Next: GCF →</a></div>
+</section>
+
+<section id="gcf" class="view">
+<h2>Greatest Common Factor (GCF)</h2>
+<div class="card">
+<p>“Common” means shared. The <b>GCF</b> is the biggest factor that two numbers share.</p>
+<ol class="steps"><li>List the factors of each number.</li><li>Find the factors they share.</li><li>Pick the biggest one.</li></ol>
+<h3>Example: 12 and 18</h3>
+<p>Factors of 12:</p>
+<div class="chips"><span class="chip share">1</span><span class="chip share">2</span><span class="chip share">3</span><span class="chip">4</span><span class="chip share">6</span><span class="chip">12</span></div>
+<p>Factors of 18:</p>
+<div class="chips"><span class="chip share">1</span><span class="chip share">2</span><span class="chip share">3</span><span class="chip share">6</span><span class="chip">9</span><span class="chip">18</span></div>
+<p>They share 1, 2, 3 and 6. The biggest is 6, so <span class="res">GCF = 6</span></p>
+</div>
+<div class="card">
+<h3>Where do we use it?</h3>
+<p>You have 12 cookies and 18 candies. You want to make as many equal bags as you can. The GCF tells you: <b>6 bags!</b> Each bag gets 2 cookies and 3 candies.</p>
+</div>
+<div class="card solve">
+<h3>Your turn!</h3>
+<div class="try" data-answer="4" data-hint="Factors of 8: 1, 2, 4, 8. Factors of 12: 1, 2, 3, 4, 6, 12. What is the biggest one they share?"><p>What is the GCF of 8 and 12?</p><input inputmode="numeric" aria-label="GCF of 8 and 12" placeholder="Your answer"><button type="button">Check</button><p class="fb" role="status"></p></div>
+<div class="try" data-answer="5" data-hint="Factors of 10: 1, 2, 5, 10. Factors of 15: 1, 3, 5, 15."><p>What is the GCF of 10 and 15?</p><input inputmode="numeric" aria-label="GCF of 10 and 15" placeholder="Your answer"><button type="button">Check</button><p class="fb" role="status"></p></div>
+<div class="try" data-answer="3" data-hint="Factors of 9: 1, 3, 9. Factors of 12: 1, 2, 3, 4, 6, 12."><p>What is the GCF of 9 and 12?</p><input inputmode="numeric" aria-label="GCF of 9 and 12" placeholder="Your answer"><button type="button">Check</button><p class="fb" role="status"></p></div>
+</div>
+<div class="pager"><a class="btn alt" href="#factors">← Factors</a><a class="btn" href="#lcm">Next: LCM →</a></div>
+</section>
+
+<section id="lcm" class="view">
+<h2>Least Common Multiple (LCM)</h2>
+<div class="card">
+<p>A <b>multiple</b> is what you get when you skip-count. The multiples of 3 are 3, 6, 9, 12… The <b>LCM</b> is the first multiple that two numbers share.</p>
+<ol class="steps"><li>Skip-count to list the multiples of each number.</li><li>Find the multiples they share.</li><li>Pick the smallest one.</li></ol>
+<h3>Example: 4 and 6</h3>
+<p>Multiples of 4:</p>
+<div class="chips"><span class="chip">4</span><span class="chip">8</span><span class="chip share">12</span><span class="chip">16</span><span class="chip">20</span><span class="chip share">24</span></div>
+<p>Multiples of 6:</p>
+<div class="chips"><span class="chip">6</span><span class="chip share">12</span><span class="chip">18</span><span class="chip share">24</span></div>
+<p>They share 12 and 24. The smallest is 12, so <span class="res">LCM = 12</span></p>
+</div>
+<div class="card">
+<h3>Where do we use it?</h3>
+<p>One light blinks every 4 seconds. Another light blinks every 6 seconds. They blink together for the first time after <b>12 seconds</b>!</p>
+</div>
+<div class="card solve">
+<h3>Your turn!</h3>
+<div class="try" data-answer="15" data-hint="Multiples of 3: 3, 6, 9, 12, 15. Multiples of 5: 5, 10, 15."><p>What is the LCM of 3 and 5?</p><input inputmode="numeric" aria-label="LCM of 3 and 5" placeholder="Your answer"><button type="button">Check</button><p class="fb" role="status"></p></div>
+<div class="try" data-answer="6" data-hint="Multiples of 2: 2, 4, 6. Multiples of 3: 3, 6."><p>What is the LCM of 2 and 3?</p><input inputmode="numeric" aria-label="LCM of 2 and 3" placeholder="Your answer"><button type="button">Check</button><p class="fb" role="status"></p></div>
+<div class="try" data-answer="20" data-hint="Multiples of 4: 4, 8, 12, 16, 20. Multiples of 10: 10, 20."><p>What is the LCM of 4 and 10?</p><input inputmode="numeric" aria-label="LCM of 4 and 10" placeholder="Your answer"><button type="button">Check</button><p class="fb" role="status"></p></div>
+</div>
+<div class="pager"><a class="btn alt" href="#gcf">← GCF</a><a class="btn" href="#lcd">Next: LCD →</a></div>
+</section>
+
+<section id="lcd" class="view">
+<h2>Least Common Denominator (LCD)</h2>
+<div class="card">
+<p>A fraction has two parts. The top number is the numerator. The bottom number is the <b>denominator</b>. The <b>LCD</b> is the LCM of the bottom numbers. It helps us make fraction pieces the same size.</p>
+<h3>Example: ¼ and ⅙</h3>
+<p>The bottom numbers are 4 and 6. The LCM of 4 and 6 is 12, so <span class="res">LCD = 12</span></p>
+<p>Now change each fraction into twelfths. Multiply the top and the bottom by the same number:</p>
+<div class="chips"><span class="chip">¼ = (1×3)/(4×3) = 3/12</span><span class="chip">⅙ = (1×2)/(6×2) = 2/12</span></div>
+<p>Now both pizzas have slices of the same size!</p>
+</div>
+<div class="card solve">
+<h3>Your turn!</h3>
+<div class="try" data-answer="6" data-hint="The bottom numbers are 2 and 3. The LCM of 2 and 3 is 6."><p>What is the LCD of ½ and ⅓?</p><input inputmode="numeric" aria-label="LCD of one half and one third" placeholder="Your answer"><button type="button">Check</button><p class="fb" role="status"></p></div>
+<div class="try" data-answer="10" data-hint="The bottom numbers are 5 and 2. Multiples of 5: 5, 10. Multiples of 2: 2, 4, 6, 8, 10."><p>What is the LCD of ⅖ and ½?</p><input inputmode="numeric" aria-label="LCD of two fifths and one half" placeholder="Your answer"><button type="button">Check</button><p class="fb" role="status"></p></div>
+<div class="try" data-answer="3" data-hint="Multiply the top and the bottom of ½ by 3: (1×3)/(2×3)."><p>½ = ?/6. What is the missing top number?</p><input inputmode="numeric" aria-label="Missing numerator" placeholder="Your answer"><button type="button">Check</button><p class="fb" role="status"></p></div>
+</div>
+<div class="pager"><a class="btn alt" href="#lcm">← LCM</a><a class="btn" href="#quiz">Next: Quiz →</a></div>
+</section>
+
+<section id="quiz" class="view">
+<h2>Quiz time!</h2>
+<div class="card solve" id="quizbox"></div>
+<div class="pager"><a class="btn alt" href="#lcd">← LCD</a><a class="btn" href="#credits">Credits →</a></div>
+</section>
+
+<section id="credits" class="view credits">
+<h2>Credits</h2>
+<div class="card"><h3>Group members</h3><p>[Add the names of your group members here]</p></div>
+<div class="card"><h3>Sources of information</h3><ul><li>[Add the books or websites you used for the lessons]</li></ul></div>
+<div class="pager"><a class="btn alt" href="#quiz">← Quiz</a><a class="btn" href="#home">Home</a></div>
+</section>
+
+</main>
+<script>
+(function(){
+var views=document.querySelectorAll('.view'),links=document.querySelectorAll('nav a');
+function show(){
+var h=location.hash.slice(1);
+if(!h||!document.getElementById(h)||!document.getElementById(h).classList.contains('view'))h='home';
+views.forEach(function(v){v.classList.toggle('on',v.id===h)});
+links.forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+document.querySelectorAll('.dots').forEach(function(d){
+var r=+d.dataset.r,c=+d.dataset.c;
+d.style.gridTemplateColumns='repeat('+c+',16px)';
+for(var i=0;i<r*c;i++)d.appendChild(document.createElement('i'));
+});
+function nums(s){return (s.match(/\d+/g)||[]).map(Number).sort(function(a,b){return a-b}).join(',')}
+document.querySelectorAll('.try').forEach(function(t){
+var inp=t.querySelector('input'),fb=t.querySelector('.fb'),btn=t.querySelector('button');
+function check(){
+var ok=nums(inp.value)===nums(t.dataset.answer);
+fb.textContent=ok?'Correct! Great job! ⭐':'Not yet. Hint: '+t.dataset.hint;
+fb.className='fb '+(ok?'ok':'bad');
+}
+btn.addEventListener('click',check);
+inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+});
+var Q=[['Which number is a factor of 12?',['5','6','7','8'],1],['What is the GCF of 6 and 9?',['1','3','6','9'],1],['What is the LCM of 2 and 5?',['7','10','5','2'],1],['What is the LCM of 6 and 8?',['12','14','24','48'],2],['What is the LCD of ½ and ¼?',['2','4','6','8'],1],['What is the LCD of ⅓ and ¼?',['7','12','24','1'],1]];
+var qi=0,score=0,box=document.getElementById('quizbox');
+function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function render(){
+box.textContent='';
+if(qi>=Q.length){
+box.appendChild(el('h3','All done!'));
+box.appendChild(el('p','You got '+score+' out of '+Q.length+(score===Q.length?'. Perfect score!':score>=4?'. Great work!':'. Keep practicing, you can do it!'),'res'));
+var again=el('button','Try again');again.type='button';
+again.addEventListener('click',function(){qi=0;score=0;render()});
+box.appendChild(again);return;
+}
+var q=Q[qi];
+box.appendChild(el('h3','Question '+(qi+1)+' of '+Q.length));
+box.appendChild(el('p',q[0]));
+var opts=el('div','','opts'),fb=el('p','','fb'),done=false;
+fb.setAttribute('role','status');
+q[1].forEach(function(t,i){
+var b=el('button',t);b.type='button';
+b.addEventListener('click',function(){
+if(done)return;done=true;
+var ok=i===q[2];
+if(ok)score++;
+b.classList.add(ok?'right':'wrong');
+if(!ok)opts.children[q[2]].classList.add('right');
+fb.textContent=ok?'Correct! Great job!':'Not quite. The right answer is '+q[1][q[2]]+'.';
+fb.className='fb '+(ok?'ok':'bad');
+var nx=el('button',qi===Q.length-1?'See my score':'Next question');nx.type='button';
+nx.addEventListener('click',function(){qi++;render()});
+box.appendChild(nx);
+});
+opts.appendChild(b);
+});
+box.appendChild(opts);box.appendChild(fb);
+}
+render();
+})();
+</script>
+</body>
+</html>
